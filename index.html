@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090609">
+  <meta name="description" content="Cherries — a cyberpunk game library.">
+  <title>CHERRIES // Game Grid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-view="home" aria-label="Cherries home">
+        <span class="brand-mark">C<span>✳</span></span>
+        <span class="brand-copy"><strong>CHERRIES</strong><small>ARCADE NETWORK</small></span>
+      </a>
+      <div class="side-label">MAINFRAME</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="home"><span>⌂</span> Overview</button>
+        <button class="nav-link" data-view="games"><span>▦</span> Game library</button>
+        <button class="nav-link" data-view="favorites"><span>♡</span> Favorites</button>
+      </nav>
+      <div class="side-label second-label">SYSTEM</div>
+      <nav class="main-nav">
+        <button class="nav-link" data-view="admin"><span>⌘</span> Admin console</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="status-orb"><i></i><span>NETWORK STATUS</span><b>ONLINE</b></div>
+        <div class="sidebar-version">CHERRIES OS <span>v1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Open navigation">☰</button>
+        <div class="breadcrumb"><span>CHERRIES</span><b>/</b><strong id="pageName">OVERVIEW</strong></div>
+        <div class="top-actions">
+          <span class="live-pill"><i></i> SYSTEM LIVE</span>
+          <button class="icon-button" id="themeButton" aria-label="Toggle reduced glow">◐</button>
+          <div class="avatar">C</div>
+        </div>
+      </header>
+
+      <section class="view active" id="view-home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> YOUR NEXT LEVEL STARTS HERE</div>
+            <h1>ENTER THE<br><em>CHERRYVERSE.</em></h1>
+            <p>A curated arcade interface. Find your next favorite, save your picks, and jump into the action.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" data-view="games">EXPLORE GAMES <span>↗</span></button>
+              <button class="button button-ghost" data-view="favorites">MY FAVORITES</button>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="cherry"><span class="stem"></span><i></i><b></b></div>
+            <div class="hero-tag tag-top">CH-01 / ARCADE</div>
+            <div class="hero-tag tag-bottom">PLAY WITHOUT LIMITS*</div>
+          </div>
+          <div class="hero-index">01 <span>—</span> 04</div>
+        </div>
+
+        <div class="section-heading">
+          <div><div class="eyebrow">HANDPICKED FOR YOU</div><h2>FEATURED <em>GAMES</em></h2></div>
+          <button class="text-link" data-view="games">VIEW ALL <span>↗</span></button>
+        </div>
+        <div class="game-grid" id="featuredGrid"></div>
+
+        <div class="bottom-strip">
+          <div><span class="strip-icon">✦</span><div><strong>YOUR ARCADE, YOUR RULES</strong><small>Save favorites and build your own collection.</small></div></div>
+          <span class="strip-code">CH//PLAYER-001</span>
+        </div>
+        <p class="footnote">*Game availability depends on the destination site and your network's rules. Cherries does not bypass access restrictions.</p>
+      </section>
+
+      <section class="view" id="view-games">
+        <div class="page-heading"><div class="eyebrow">THE ARCADE INDEX / 001</div><h1>GAME <em>LIBRARY</em></h1><p>Browse the collection and launch a game from its original source.</p></div>
+        <div class="toolbar">
+          <label class="search-box"><span>⌕</span><input id="gameSearch" type="search" placeholder="Search the library..." autocomplete="off"></label>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option></select>
+        </div>
+        <div class="game-grid" id="gamesGrid"></div>
+        <div class="empty-state hidden" id="emptyGames">NO MATCHES FOUND. TRY ANOTHER SEARCH.</div>
+      </section>
+
+      <section class="view" id="view-favorites">
+        <div class="page-heading"><div class="eyebrow">PERSONAL COLLECTION / 002</div><h1>YOUR <em>FAVORITES</em></h1><p>The games you've marked for another round.</p></div>
+        <div class="game-grid" id="favoritesGrid"></div>
+        <div class="empty-state hidden" id="emptyFavorites">YOUR FAVORITES LIST IS EMPTY. SAVE A GAME TO SEE IT HERE.</div>
+      </section>
+
+      <section class="view" id="view-admin">
+        <div class="page-heading"><div class="eyebrow">CONTROL ROOM / RESTRICTED</div><h1>ADMIN <em>CONSOLE</em></h1><p>Manage the game directory on this device.</p></div>
+        <div class="admin-notice"><strong>LOCAL DEMO MODE</strong><span>Changes are saved in this browser only. Add server-side authentication and a database before publishing an admin system.</span></div>
+        <div class="admin-layout">
+          <form class="admin-form panel" id="gameForm">
+            <div class="panel-title"><span>＋</span> <h2 id="formTitle">ADD A GAME</h2></div>
+            <input type="hidden" id="gameId">
+            <label>GAME TITLE<input id="gameTitle" required maxlength="60" placeholder="e.g. Neon Drift"></label>
+            <label>CATEGORY<input id="gameCategory" required maxlength="30" placeholder="e.g. Racing"></label>
+            <label>IMAGE URL<input id="gameImage" type="url" placeholder="https://example.com/image.jpg"></label>
+            <label>GAME LINK<input id="gameUrl" type="url" required placeholder="https://example.com/game"></label>
+            <label>SHORT DESCRIPTION<textarea id="gameDescription" rows="3" maxlength="140" placeholder="A quick description..."></textarea></label>
+            <div class="form-actions"><button class="button button-primary" type="submit" id="saveGame">SAVE GAME</button><button class="button button-ghost" type="button" id="cancelEdit">CLEAR</button></div>
+          </form>
+          <div class="panel admin-list-panel">
+            <div class="panel-title"><span>▤</span><h2>GAME DIRECTORY</h2></div>
+            <div id="adminList" class="admin-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer"><span>© 2026 CHERRIES ARCADE NETWORK</span><span>BUILT FOR THE NEXT ROUND <b>✳</b></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
